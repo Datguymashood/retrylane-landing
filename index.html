@@ -271,12 +271,30 @@
     <p class="mt-4 text-xs">© 2026 Retrylane</p>
   </footer>
   <script>
-    document.getElementById('research-form').addEventListener('submit', function () {
-      var b = document.getElementById('submit-btn');
-      b.disabled = true;
-      b.textContent = 'Sending...';
-      b.classList.add('opacity-70', 'cursor-not-allowed');
-    });
+    (function () {
+      var form = document.getElementById('research-form');
+      var btn = document.getElementById('submit-btn');
+      var THANKS = 'https://datguymashood.github.io/retrylane-landing/thanks.html';
+      var AJAX = 'https://formsubmit.co/ajax/mashood@mashoodtech.com';
+      var done = false;
+      function goThanks() { if (!done) { done = true; window.location.href = THANKS; } }
+      form.addEventListener('submit', function (e) {
+        if (form.dataset.fallback === '1') return;
+        e.preventDefault();
+        btn.disabled = true;
+        btn.textContent = 'Sending...';
+        btn.classList.add('opacity-70', 'cursor-not-allowed');
+        var timer = setTimeout(goThanks, 6000);
+        fetch(AJAX, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' }, keepalive: true })
+          .then(function (r) { clearTimeout(timer); if (r.ok) { goThanks(); } else { throw new Error('bad'); } })
+          .catch(function () {
+            clearTimeout(timer);
+            if (done) return;
+            form.dataset.fallback = '1';
+            form.submit();
+          });
+      });
+    })();
   </script>
 </body>
 </html>
