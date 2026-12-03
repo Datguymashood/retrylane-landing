@@ -1,0 +1,534 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Retrylane helps small SaaS founders manage failed Stripe subscription payments, customer reminders and recovery activity.">
+  <meta name="theme-color" content="#0b1020">
+  <title>Retrylane | Failed payments happen. Losing customers doesn't have to.</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      background: #0b1020;
+      color: #f8fafc;
+      font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+    }
+    .panel {
+      background: rgba(255,255,255,.045);
+      border: 1px solid rgba(255,255,255,.09);
+    }
+    .muted { color: #a6b0c4; }
+    .accent { color: #a5b4fc; }
+    .gradient {
+      background: linear-gradient(120deg,#a5b4fc,#67e8f9);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    input, select, textarea {
+      background: #111a2e !important;
+      color: white !important;
+      border: 1px solid #34415b !important;
+    }
+    input::placeholder, textarea::placeholder {
+      color: #8995ab;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid #818cf8;
+      outline-offset: 1px;
+    }
+    .primary {
+      background: #818cf8;
+      color: #10152a;
+    }
+    .primary:hover { background: #a5b4fc; }
+  </style>
+</head>
+
+<body>
+
+<header class="border-b border-white/10 sticky top-0 z-50 bg-[#0b1020]/95 backdrop-blur">
+  <nav class="max-w-6xl mx-auto px-5 py-4 flex justify-between items-center">
+    <a href="#" class="text-2xl font-bold tracking-tight">
+      Retry<span class="accent">lane</span>
+    </a>
+
+    <div class="hidden md:flex gap-8 text-sm muted">
+      <a href="#problem" class="hover:text-white">The problem</a>
+      <a href="#how" class="hover:text-white">How it works</a>
+      <a href="#security" class="hover:text-white">Security</a>
+      <a href="#faq" class="hover:text-white">FAQ</a>
+    </div>
+
+    <a href="#waitlist"
+       class="primary px-4 py-2 rounded-lg text-sm font-semibold">
+      Join early access
+    </a>
+  </nav>
+</header>
+
+<main>
+
+<section class="max-w-6xl mx-auto px-5 pt-24 pb-20 text-center">
+  <div class="inline-flex panel rounded-full px-4 py-2 text-xs muted mb-8">
+    A simpler way to manage failed Stripe payments
+  </div>
+
+  <h1 class="text-4xl sm:text-5xl md:text-7xl font-bold tracking-tight leading-tight max-w-5xl mx-auto">
+    Failed payments happen.
+    <span class="gradient">Losing customers doesn't have to.</span>
+  </h1>
+
+  <p class="muted text-lg md:text-xl max-w-2xl mx-auto mt-7 leading-relaxed">
+    Retrylane is being built for small SaaS founders who want
+    better failed-payment follow-ups, customer reminders and
+    a clear view of recovery activity.
+  </p>
+
+  <div class="mt-9 flex flex-col sm:flex-row justify-center gap-3">
+    <a href="#waitlist"
+       class="primary px-7 py-4 rounded-xl font-semibold">
+      Request early access
+    </a>
+    <a href="#how"
+       class="panel px-7 py-4 rounded-xl font-semibold hover:bg-white/10">
+      See how it works
+    </a>
+  </div>
+
+  <p class="text-xs muted mt-5">
+    Early research stage. Not accepting live Stripe connections yet.
+  </p>
+
+  <div class="mt-16 panel rounded-2xl p-5 md:p-8 max-w-4xl mx-auto text-left">
+    <div class="flex justify-between items-center border-b border-white/10 pb-4">
+      <div>
+        <p class="font-semibold">Recovery overview</p>
+        <p class="text-xs muted mt-1">Illustrative product concept</p>
+      </div>
+      <span class="text-xs accent">Preview</span>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6">
+      <div class="panel p-4 rounded-xl">
+        <p class="text-xs muted">Failed invoices</p>
+        <p class="text-2xl font-bold mt-2">--</p>
+      </div>
+      <div class="panel p-4 rounded-xl">
+        <p class="text-xs muted">Recovered</p>
+        <p class="text-2xl font-bold mt-2">--</p>
+      </div>
+      <div class="panel p-4 rounded-xl">
+        <p class="text-xs muted">Pending</p>
+        <p class="text-2xl font-bold mt-2">--</p>
+      </div>
+      <div class="panel p-4 rounded-xl">
+        <p class="text-xs muted">Recovery rate</p>
+        <p class="text-2xl font-bold mt-2">--</p>
+      </div>
+    </div>
+
+    <p class="text-xs muted mt-5">
+      No customer results or recovery figures are being claimed.
+    </p>
+  </div>
+</section>
+
+<section id="problem" class="border-t border-white/10 py-20">
+  <div class="max-w-6xl mx-auto px-5">
+    <div class="max-w-2xl mb-12">
+      <p class="accent text-sm font-semibold uppercase tracking-wider">
+        The problem
+      </p>
+      <h2 class="text-3xl md:text-4xl font-bold mt-3">
+        A failed payment can become an avoidable cancellation.
+      </h2>
+      <p class="muted mt-4 leading-relaxed">
+        A card expires, a bank declines a transaction, or a customer
+        misses a payment update. The subscription is now at risk.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-5">
+      <article class="panel p-6 rounded-2xl">
+        <div class="text-2xl mb-5">01</div>
+        <h3 class="font-semibold text-xl">Nobody follows up</h3>
+        <p class="muted mt-3 leading-relaxed">
+          A failed invoice can go unnoticed while a customer loses
+          access to a product they still want.
+        </p>
+      </article>
+
+      <article class="panel p-6 rounded-2xl">
+        <div class="text-2xl mb-5">02</div>
+        <h3 class="font-semibold text-xl">Default emails aren't enough</h3>
+        <p class="muted mt-3 leading-relaxed">
+          Payment retries may be automated, but founders still need
+          to manage useful customer communication.
+        </p>
+      </article>
+
+      <article class="panel p-6 rounded-2xl">
+        <div class="text-2xl mb-5">03</div>
+        <h3 class="font-semibold text-xl">Recovery is hard to track</h3>
+        <p class="muted mt-3 leading-relaxed">
+          Failed invoices, reminders and successful payments can
+          become difficult to understand across different screens.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="py-20">
+  <div class="max-w-6xl mx-auto px-5">
+    <div class="max-w-2xl mb-12">
+      <p class="accent text-sm font-semibold uppercase tracking-wider">
+        How it works
+      </p>
+      <h2 class="text-3xl md:text-4xl font-bold mt-3">
+        Three steps. One clear workflow.
+      </h2>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-5">
+      <article class="panel p-6 rounded-2xl">
+        <p class="accent font-bold text-sm">STEP 01</p>
+        <h3 class="text-xl font-semibold mt-4">Connect Stripe</h3>
+        <p class="muted mt-3 leading-relaxed">
+          Connect your existing Stripe account using a dedicated
+          restricted API key.
+        </p>
+      </article>
+
+      <article class="panel p-6 rounded-2xl">
+        <p class="accent font-bold text-sm">STEP 02</p>
+        <h3 class="text-xl font-semibold mt-4">Set up reminders</h3>
+        <p class="muted mt-3 leading-relaxed">
+          Configure customer follow-ups and a secure Stripe-hosted
+          payment-update link.
+        </p>
+      </article>
+
+      <article class="panel p-6 rounded-2xl">
+        <p class="accent font-bold text-sm">STEP 03</p>
+        <h3 class="text-xl font-semibold mt-4">Track recovery</h3>
+        <p class="muted mt-3 leading-relaxed">
+          See failed invoices, pending follow-ups and payments
+          that eventually succeed.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="border-y border-white/10 py-20">
+  <div class="max-w-4xl mx-auto px-5">
+    <p class="accent text-sm font-semibold uppercase tracking-wider">
+      An important question
+    </p>
+    <h2 class="text-3xl md:text-4xl font-bold mt-3">
+      Why not just use Stripe Smart Retries?
+    </h2>
+
+    <div class="muted mt-7 space-y-5 leading-relaxed">
+      <p>
+        Stripe Smart Retries already handles payment retry timing.
+        It is useful, and we don't intend to replace it.
+      </p>
+      <p>
+        Retrylane is exploring the additional work around failed
+        payments: customer communication, follow-up management
+        and recovery reporting.
+      </p>
+      <p>
+        The goal is to complement the tools founders already use,
+        not introduce another payment processor or competing
+        retry engine.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="security" class="py-20">
+  <div class="max-w-6xl mx-auto px-5">
+    <div class="max-w-2xl">
+      <p class="accent text-sm font-semibold uppercase tracking-wider">
+        Security and control
+      </p>
+      <h2 class="text-3xl md:text-4xl font-bold mt-3">
+        Your Stripe account stays yours.
+      </h2>
+      <p class="muted mt-4 leading-relaxed">
+        We are designing the integration around limited access.
+        Your payment credentials should remain with Stripe.
+      </p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 gap-5 mt-10">
+      <div class="panel rounded-xl p-5">
+        <h3 class="font-semibold">Restricted API keys</h3>
+        <p class="muted mt-2 text-sm">
+          A dedicated key with only the permissions required
+          for the approved workflow.
+        </p>
+      </div>
+
+      <div class="panel rounded-xl p-5">
+        <h3 class="font-semibold">No card data</h3>
+        <p class="muted mt-2 text-sm">
+          We do not collect or store card numbers or CVCs.
+          Customers update payment details through Stripe.
+        </p>
+      </div>
+
+      <div class="panel rounded-xl p-5">
+        <h3 class="font-semibold">Revoke access anytime</h3>
+        <p class="muted mt-2 text-sm">
+          You retain control over the restricted key and can
+          revoke it from Stripe.
+        </p>
+      </div>
+
+      <div class="panel rounded-xl p-5">
+        <h3 class="font-semibold">Stripe works independently</h3>
+        <p class="muted mt-2 text-sm">
+          Your Stripe payment processing does not depend on
+          Retrylane being online.
+        </p>
+      </div>
+    </div>
+
+    <p class="text-xs muted mt-5">
+      These describe intended product design and policies.
+      The integration is not yet available for live accounts.
+    </p>
+  </div>
+</section>
+
+<section id="faq" class="border-t border-white/10 py-20">
+  <div class="max-w-3xl mx-auto px-5">
+    <p class="accent text-sm font-semibold uppercase tracking-wider">
+      FAQ
+    </p>
+    <h2 class="text-3xl md:text-4xl font-bold mt-3 mb-9">
+      Questions before joining?
+    </h2>
+
+    <div class="space-y-3">
+      <details class="panel rounded-xl p-5">
+        <summary class="font-semibold cursor-pointer">
+          Do I need Stripe?
+        </summary>
+        <p class="muted mt-3 text-sm leading-relaxed">
+          Yes. The initial product is designed for SaaS businesses
+          using Stripe Billing.
+        </p>
+      </details>
+
+      <details class="panel rounded-xl p-5">
+        <summary class="font-semibold cursor-pointer">
+          Does Retrylane replace Stripe Smart Retries?
+        </summary>
+        <p class="muted mt-3 text-sm leading-relaxed">
+          No. Our initial approach is to complement Stripe's
+          existing payment retry functionality.
+        </p>
+      </details>
+
+      <details class="panel rounded-xl p-5">
+        <summary class="font-semibold cursor-pointer">
+          Do you store customer card details?
+        </summary>
+        <p class="muted mt-3 text-sm leading-relaxed">
+          No. Payment details are handled by Stripe.
+          We do not collect card numbers or CVCs.
+        </p>
+      </details>
+
+      <details class="panel rounded-xl p-5">
+        <summary class="font-semibold cursor-pointer">
+          Can I revoke access to Stripe?
+        </summary>
+        <p class="muted mt-3 text-sm leading-relaxed">
+          Yes. The planned integration uses a dedicated
+          restricted key that you control and can revoke.
+        </p>
+      </details>
+
+      <details class="panel rounded-xl p-5">
+        <summary class="font-semibold cursor-pointer">
+          Is Retrylane available now?
+        </summary>
+        <p class="muted mt-3 text-sm leading-relaxed">
+          Not yet. We are validating the problem and speaking
+          with SaaS founders before building the product.
+        </p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="waitlist" class="py-20">
+  <div class="max-w-3xl mx-auto px-5">
+    <div class="panel rounded-3xl p-6 md:p-10">
+      <div class="text-center">
+        <p class="accent text-sm font-semibold uppercase tracking-wider">
+          Early access research
+        </p>
+        <h2 class="text-3xl md:text-4xl font-bold mt-3">
+          Help us build the right product.
+        </h2>
+        <p class="muted mt-4 leading-relaxed">
+          Are failed Stripe payments a problem for your SaaS?
+          Tell us a little about your business. We are speaking
+          with a small group of founders.
+        </p>
+      </div>
+
+      <form
+        action="https://formsubmit.co/mashood@mashoodtech.com"
+        method="POST"
+        class="mt-9 space-y-5"
+      >
+        <input type="hidden" name="_subject"
+               value="New Retrylane early access request">
+        <input type="hidden" name="_template" value="table">
+
+        <div class="hidden">
+          <label>Leave this field empty</label>
+          <input type="text" name="_honey" tabindex="-1">
+        </div>
+
+        <div>
+          <label for="name" class="block text-sm font-medium mb-2">
+            Your name
+          </label>
+          <input id="name" name="Name" required
+                 autocomplete="name"
+                 placeholder="Your name"
+                 class="w-full rounded-lg px-4 py-3">
+        </div>
+
+        <div>
+          <label for="email" class="block text-sm font-medium mb-2">
+            Work email
+          </label>
+          <input id="email" name="Email" type="email" required
+                 autocomplete="email"
+                 placeholder="you@company.com"
+                 class="w-full rounded-lg px-4 py-3">
+        </div>
+
+        <div>
+          <label for="website" class="block text-sm font-medium mb-2">
+            SaaS website
+          </label>
+          <input id="website" name="Website"
+                 type="url" placeholder="https://yourproduct.com"
+                 class="w-full rounded-lg px-4 py-3">
+        </div>
+
+        <div>
+          <label for="mrr" class="block text-sm font-medium mb-2">
+            Approximate monthly recurring revenue
+          </label>
+          <select id="mrr" name="MRR" required
+                  class="w-full rounded-lg px-4 py-3">
+            <option value="">Select your MRR range</option>
+            <option>Below $1,000</option>
+            <option>$1,000–$5,000</option>
+            <option>$5,000–$20,000</option>
+            <option>$20,000–$50,000</option>
+            <option>$50,000–$100,000</option>
+            <option>Above $100,000</option>
+            <option>Prefer not to say</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="stripe" class="block text-sm font-medium mb-2">
+            Do you use Stripe Billing?
+          </label>
+          <select id="stripe" name="Stripe Billing" required
+                  class="w-full rounded-lg px-4 py-3">
+            <option value="">Select an answer</option>
+            <option>Yes</option>
+            <option>No</option>
+            <option>Not sure</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="problem" class="block text-sm font-medium mb-2">
+            How do you currently handle failed payments?
+          </label>
+          <select id="problem" name="Failed payment handling" required
+                  class="w-full rounded-lg px-4 py-3">
+            <option value="">Select an answer</option>
+            <option>Stripe Smart Retries only</option>
+            <option>Stripe emails and manual follow-up</option>
+            <option>Another recovery tool</option>
+            <option>We handle it manually</option>
+            <option>We don't have a process</option>
+            <option>Failed payments are not a problem</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="comments" class="block text-sm font-medium mb-2">
+            Anything else? (Optional)
+          </label>
+          <textarea id="comments" name="Comments" rows="3"
+                    placeholder="Tell us what is difficult about your current process."
+                    class="w-full rounded-lg px-4 py-3"></textarea>
+        </div>
+
+        <button type="submit"
+                class="primary w-full py-4 rounded-xl font-bold">
+          Request early access
+        </button>
+
+        <p class="text-xs muted text-center">
+          No payment required. No Stripe connection required.
+          Your information will only be used to respond to your request.
+        </p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="border-t border-white/10 py-9">
+  <div class="max-w-6xl mx-auto px-5 flex flex-col sm:flex-row justify-between gap-4">
+    <div>
+      <p class="font-bold text-xl">Retry<span class="accent">lane</span></p>
+      <p class="muted text-sm mt-2">
+        A simpler way to manage failed subscription payments.
+      </p>
+    </div>
+
+    <div class="text-sm muted">
+      <a href="#waitlist" class="hover:text-white">Early access</a>
+      <span class="mx-2">·</span>
+      <a href="https://x.com/mashoodbuilds"
+         target="_blank" rel="noopener noreferrer"
+         class="hover:text-white">X</a>
+      <span class="mx-2">·</span>
+      <a href="mailto:mashood@mashoodtech.com"
+         class="hover:text-white">Contact</a>
+    </div>
+  </div>
+
+  <div class="max-w-6xl mx-auto px-5 mt-7 text-xs muted">
+    © 2026 Retrylane. Early research stage.
+  </div>
+</footer>
+
+</body>
+</html>
